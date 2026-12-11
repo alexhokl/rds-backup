@@ -1,6 +1,6 @@
 module github.com/alexhokl/rds-backup
 
-go 1.25.5
+go 1.27.5
 
 require (
 	github.com/alexhokl/helper v0.0.92
