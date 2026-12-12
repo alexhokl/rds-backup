@@ -216,7 +216,7 @@ func executeSQLCmd(args []string) (string, error) {
 	if viper.GetBool("verbose") {
 		fmt.Println("Command executed:", "sqlcmd", args)
 	}
-	byteOutput, err := exec.Command("sqlcmd", args...).Output()
+	byteOutput, err := exec.Command("sqlcmd", args...).Output() // #nosec G204 -- fixed binary; args come from this tool's own options and config, no shell
 	return string(byteOutput), err
 }
 

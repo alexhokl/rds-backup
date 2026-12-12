@@ -49,6 +49,6 @@ func executeCommand(args []string) (string, error) {
 	if viper.GetBool("verbose") {
 		fmt.Println("Command executed:", "aws", args)
 	}
-	byteOutput, err := exec.Command("aws", args...).Output()
+	byteOutput, err := exec.Command("aws", args...).Output() // #nosec G204 -- fixed binary; args come from this tool's own options and config, no shell
 	return string(byteOutput), err
 }
