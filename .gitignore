@@ -14,3 +14,7 @@
 
 # Project-local glide cache, RE: https://github.com/Masterminds/glide/issues/736
 .glide/
+
+# Test and benchmark artefacts (Taskfile)
+coverage.html
+benchmarks/
