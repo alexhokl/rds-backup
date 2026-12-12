@@ -171,7 +171,8 @@ func bindCreateOptions(flags *pflag.FlagSet, opts *createOptions) {
 
 func bindConfiguration(cmd *cobra.Command) {
 	cmd.Flags().VisitAll(func(f *pflag.Flag) {
-		viper.BindPFlag(f.Name, f)
+		// BindPFlag fails only for a nil flag, which VisitAll never passes.
+		_ = viper.BindPFlag(f.Name, f)
 	})
 }
 

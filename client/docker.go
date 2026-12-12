@@ -94,7 +94,10 @@ func (c *DockerSQLClient) IsEnvironmentSatisfied() bool {
 	serverContainerName := getSQLServerContainerName()
 	if serverContainerName == "" {
 		if isSQLCommandContainerExist() {
-			removeSQLCommandContainer()
+			if err := removeSQLCommandContainer(); err != nil {
+				fmt.Printf("Unable to remove the existing SQL command container: %v\n", err)
+				return false
+			}
 		}
 		containerName, errCreate := createSQLCommandContainer()
 		if errCreate != nil {

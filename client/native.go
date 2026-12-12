@@ -172,7 +172,9 @@ func RestoreNative(params *NativeRestoreParameters) error {
 
 	fmt.Println("Starting to restore onto local SQL Server...")
 
-	copyFile(pathToBak, pathToBackup)
+	if err := copyFile(pathToBak, pathToBackup); err != nil {
+		return fmt.Errorf("unable to copy %s to %s: %w", pathToBak, pathToBackup, err)
+	}
 
 	fmt.Printf("Copied from %s to %s to prepare restoration.\n", pathToBak, pathToBackup)
 
