@@ -82,7 +82,7 @@ func runCreate() error {
 
 	c := client.GetClient()
 	if c == nil {
-		return errors.New("Unable to find a sqlcmd client")
+		return errors.New("unable to find a sqlcmd client")
 	}
 
 	dataLogicalName := ""
@@ -101,7 +101,7 @@ func runCreate() error {
 		return err
 	}
 	if taskID == "" {
-		return errors.New("Unable to create a backup task")
+		return errors.New("unable to create a backup task")
 	}
 	fmt.Printf("Backup task [%s] started...", taskID)
 
@@ -219,7 +219,7 @@ func validateCreateOptions() error {
 		downloadDirectory := viper.GetString("download-directory")
 		if downloadDirectory != "" {
 			if _, errDownloadDirectory := os.Stat(downloadDirectory); os.IsNotExist(errDownloadDirectory) {
-				messages.WriteString(fmt.Sprintf("the specified download-directory (%s) does not exist\n", downloadDirectory))
+				_, _ = fmt.Fprintf(&messages, "the specified download-directory (%s) does not exist\n", downloadDirectory)
 			}
 		}
 	}

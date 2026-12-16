@@ -304,7 +304,7 @@ func execute(args []string) (string, error) {
 	byteOutput, err := exec.Command("docker", args...).Output() // #nosec G204 -- fixed binary; args come from this tool's own options and config, no shell
 	if err != nil {
 		if strings.Contains(err.Error(), "125") {
-			return string(byteOutput), errors.New("Please disable DOCKER_CONTENT_TRUST")
+			return string(byteOutput), errors.New("please disable DOCKER_CONTENT_TRUST")
 		}
 	}
 	return string(byteOutput), err

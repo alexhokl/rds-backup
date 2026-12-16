@@ -67,7 +67,7 @@ func runStatus() error {
 
 	c := client.GetClient()
 	if c == nil {
-		return errors.New("Unable to find a sqlcmd client")
+		return errors.New("unable to find a sqlcmd client")
 	}
 
 	output, err := c.GetStatus(params, "")

@@ -120,7 +120,7 @@ func validateDownloadOptions() error {
 	downloadDirectory := viper.GetString("download-directory")
 	if downloadDirectory != "" {
 		if _, errDownloadDirectory := os.Stat(downloadDirectory); os.IsNotExist(errDownloadDirectory) {
-			messages.WriteString(fmt.Sprintf("the specified download-directory (%s) does not exist\n", downloadDirectory))
+			_, _ = fmt.Fprintf(&messages, "the specified download-directory (%s) does not exist\n", downloadDirectory)
 		}
 	}
 
