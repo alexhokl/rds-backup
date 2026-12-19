@@ -3,7 +3,7 @@ module github.com/alexhokl/rds-backup
 go 1.27.5
 
 require (
-	github.com/alexhokl/helper v0.0.103
+	github.com/alexhokl/helper v0.0.104
 	github.com/spf13/cobra v1.9.1
 	github.com/spf13/pflag v1.0.6
 	github.com/spf13/viper v1.20.1
